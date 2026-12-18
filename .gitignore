@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+.env.*
+users.json
+instance/
+*.sqlite3
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
