@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Каталог · Fada & Livesta{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Сімейний магазин</p>
+  <h1>Товари для догляду та чистоти дому</h1>
+  <p class="hero-lead">Каталог Livesta та Fada з реальними фото й описами. Оформіть замовлення на сайті — ми зв'яжемося для підтвердження.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#catalog">Переглянути каталог</a>
+    <span class="hero-note">{{ products|length }} товарів у каталозі</span>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-toolbar">
+    <div class="chips" aria-label="Фільтр за категорією">
+      <a class="chip {% if not active_type %}is-active{% endif %}" href="{{ url_for('index', q=query or None) }}">Усі</a>
+      {% for t in types %}
+        <a class="chip {% if active_type == t %}is-active{% endif %}" href="{{ url_for('index', type=t, q=query or None) }}">{{ t|capitalize }}</a>
+      {% endfor %}
+    </div>
+    <form class="search" method="get" action="{{ url_for('index') }}" role="search">
+      {% if active_type %}<input type="hidden" name="type" value="{{ active_type }}">{% endif %}
+      <input type="search" name="q" value="{{ query }}" placeholder="Пошук товару…" aria-label="Пошук товару">
+      <button class="btn btn-secondary" type="submit">Знайти</button>
+    </form>
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="product-card">
+          <a class="product-image" href="{{ url_for('product_detail', product_id=product.id) }}">
+            <img src="{{ product.get('image')|media_url }}" alt="{{ product.get('name', 'Товар') }}" loading="lazy">
+          </a>
+          <div class="product-body">
+            <span class="badge badge-{{ product.get('type', 'other') }}">{{ product.get('type', 'other')|capitalize }}</span>
+            <h2><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.get('name', 'Без назви') }}</a></h2>
+            <p class="product-excerpt">{{ product.get('description', '').splitlines()[0][:130] if product.get('description') else 'Опис уточнюйте у продавця.' }}</p>
+            <div class="product-footer">
+              <span class="price">{{ product.get('price')|price }}</span>
+              <a class="btn btn-small btn-secondary" href="{{ url_for('product_detail', product_id=product.id) }}">Детальніше</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Нічого не знайдено</h2>
+      <p>Спробуйте змінити пошуковий запит або скинути фільтр.</p>
+      <a class="btn btn-primary" href="{{ url_for('index') }}">Показати всі товари</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

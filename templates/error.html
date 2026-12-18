@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Fada & Livesta{% endblock %}
+
+{% block content %}
+<section class="empty-state">
+  <p class="eyebrow">Помилка {{ code }}</p>
+  <h1>{{ message }}</h1>
+  <p>Поверніться до каталогу або спробуйте ще раз.</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">На головну</a>
+</section>
+{% endblock %}

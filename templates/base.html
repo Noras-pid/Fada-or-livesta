@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fada & Livesta — невеликий сімейний магазин товарів для догляду та дому.">
+  <title>{% block title %}Fada & Livesta{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">F&amp;L</span>
+        <span class="brand-text">
+          <strong>Fada &amp; Livesta</strong>
+          <small>догляд · чистота · дім</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основна навігація">
+        <a href="{{ url_for('index') }}">Каталог</a>
+        {% if session.get('is_admin') %}
+          <a href="{{ url_for('admin_dashboard') }}">Адмінка</a>
+        {% else %}
+          <a href="{{ url_for('admin_login') }}">Адмінка</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2025–2026 Fada &amp; Livesta</span>
+      <span>Open-source storefront · <a href="https://opensource.org/license/mit" rel="noopener">MIT License</a></span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/storefront.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

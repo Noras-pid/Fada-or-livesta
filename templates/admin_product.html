@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{% if product %}Редагування товару{% else %}Новий товар{% endif %} · Fada & Livesta{% endblock %}
+
+{% block content %}
+<p class="breadcrumbs"><a href="{{ url_for('admin_dashboard') }}#products">← Назад до адмінки</a></p>
+<section class="card admin-form-card">
+  <p class="eyebrow">Адмінка</p>
+  <h1>{% if product %}Редагувати товар{% else %}Додати товар{% endif %}</h1>
+  <form method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Назва
+      <input name="name" required minlength="2" maxlength="200" value="{{ product.get('name', '') if product else '' }}">
+    </label>
+    <div class="form-row">
+      <label>Тип
+        <input name="type" required list="product-types" value="{{ product.get('type', 'livesta') if product else 'livesta' }}" placeholder="livesta">
+        <datalist id="product-types">
+          {% for t in product_types %}<option value="{{ t }}"></option>{% endfor %}
+          <option value="livesta"></option>
+          <option value="fada"></option>
+          <option value="other"></option>
+        </datalist>
+      </label>
+      <label>Ціна, ₴ (необов'язково)
+        <input name="price" type="number" min="0" step="0.01" value="{{ product.get('price', '') if product and product.get('price') is not none else '' }}" placeholder="240">
+      </label>
+    </div>
+    <label>Шлях до фото або URL
+      <input name="image" maxlength="500" value="{{ product.get('image', '') if product else '' }}" placeholder="images/products/photo.jpg">
+    </label>
+    <label>Опис
+      <textarea name="description" rows="8" maxlength="5000" placeholder="Опис товару…">{{ product.get('description', '') if product else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Зберегти</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin_dashboard') }}#products">Скасувати</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

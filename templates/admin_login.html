@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вхід в адмінку · Fada & Livesta{% endblock %}
+
+{% block content %}
+<section class="auth-card card">
+  <p class="eyebrow">Адміністрування</p>
+  <h1>Вхід в адмінку</h1>
+  {% if not admin_available %}
+    <p class="flash flash-error">Адмінку вимкнено: задайте змінну середовища <code>FADA_ADMIN_PASSWORD</code> і перезапустіть застосунок.</p>
+  {% else %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Пароль адміністратора
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button class="btn btn-primary" type="submit">Увійти</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

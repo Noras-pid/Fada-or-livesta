@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Адмінка · Fada & Livesta{% endblock %}
+
+{% block content %}
+<section class="admin-head">
+  <div>
+    <p class="eyebrow">Панель керування</p>
+    <h1>Замовлення та товари</h1>
+  </div>
+  <form method="post" action="{{ url_for('admin_logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-secondary" type="submit">Вийти</button>
+  </form>
+</section>
+
+<section class="stats-grid" aria-label="Коротка статистика">
+  <div class="stat-card"><span>Товари</span><strong>{{ stats.products }}</strong></div>
+  <div class="stat-card"><span>Замовлення</span><strong>{{ stats.orders }}</strong></div>
+  <div class="stat-card"><span>Нові</span><strong>{{ stats.new_orders }}</strong></div>
+  <div class="stat-card"><span>Повідомлення</span><strong>{{ stats.messages }}</strong></div>
+</section>
+
+<section class="admin-section" id="orders">
+  <div class="section-heading">
+    <h2>Замовлення</h2>
+    <span class="muted">{{ orders|length }} всього</span>
+  </div>
+  {% if orders %}
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID / дата</th><th>Товар</th><th>Клієнт</th><th>Статус і відповідь</th></tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td class="mono">{{ order.get('id') }}<br><small>{{ order.get('createdAt', '') }}</small></td>
+              <td>{{ order.get('productName') or order.get('productId') }}</td>
+              <td>{{ order.get('name') }}<br><small>{{ order.get('phone') }}</small></td>
+              <td>
+                <form class="inline-form" method="post" action="{{ url_for('admin_update_order', order_id=order.get('id')) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <select name="status" aria-label="Статус замовлення">
+                    {% for status in order_statuses %}
+                      <option value="{{ status }}" {% if order.get('status') == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                  </select>
+                  <textarea name="response" rows="2" maxlength="2000" placeholder="Відповідь клієнту">{{ order.get('response', '') }}</textarea>
+                  <button class="btn btn-small btn-primary" type="submit">Зберегти</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">Замовлень поки немає.</p>
+  {% endif %}
+</section>
+
+<section class="admin-section" id="products">
+  <div class="section-heading">
+    <h2>Товари</h2>
+    <a class="btn btn-primary" href="{{ url_for('admin_product_new') }}">+ Додати товар</a>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Фото</th><th>ID</th><th>Назва</th><th>Тип</th><th>Ціна</th><th></th></tr></thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td><img class="thumb" src="{{ product.get('image')|media_url }}" alt=""></td>
+            <td class="mono">{{ product.get('id') }}</td>
+            <td>{{ product.get('name') }}</td>
+            <td><span class="badge badge-{{ product.get('type', 'other') }}">{{ product.get('type') }}</span></td>
+            <td>{{ product.get('price')|price }}</td>
+            <td class="actions">
+              <a class="btn btn-small btn-secondary" href="{{ url_for('admin_product_edit', product_id=product.get('id')) }}">Редагувати</a>
+              <form method="post" action="{{ url_for('admin_product_delete', product_id=product.get('id')) }}" onsubmit="return confirm('Видалити товар?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-small btn-danger" type="submit">Видалити</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

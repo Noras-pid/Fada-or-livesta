@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ product.get('name', 'Товар') }} · Fada & Livesta{% endblock %}
+
+{% block content %}
+<p class="breadcrumbs"><a href="{{ url_for('index') }}">← Назад до каталогу</a></p>
+
+<article class="product-detail">
+  <div class="product-detail-media">
+    <img src="{{ product.get('image')|media_url }}" alt="{{ product.get('name', 'Товар') }}">
+  </div>
+  <div class="product-detail-info">
+    <span class="badge badge-{{ product.get('type', 'other') }}">{{ product.get('type', 'other')|capitalize }}</span>
+    <h1>{{ product.get('name', 'Без назви') }}</h1>
+    <p class="price price-large">{{ product.get('price')|price }}</p>
+    <div class="description">{{ product.get('description', '') }}</div>
+
+    <form class="card order-form" data-order-form action="{{ url_for('api_create_order') }}" method="post">
+      <h2>Оформити замовлення</h2>
+      <p class="muted">Залиште контакти — продавець зв'яжеться з вами для підтвердження наявності та доставки.</p>
+      <input type="hidden" name="productId" value="{{ product.get('id') }}">
+      <label>Ім'я
+        <input name="name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Ваше ім'я">
+      </label>
+      <label>Телефон
+        <input name="phone" required type="tel" minlength="7" maxlength="32" autocomplete="tel" placeholder="+380...">
+      </label>
+      <button class="btn btn-primary" type="submit">Замовити</button>
+      <p class="form-status" data-status role="status"></p>
+    </form>
+  </div>
+</article>
+
+<section class="messages card">
+  <div class="section-heading">
+    <h2>Питання та відгуки</h2>
+    <span class="muted">{{ messages|length }} повідомлень</span>
+  </div>
+  <div class="message-list" data-messages>
+    {% for message in messages %}
+      <div class="message-item">
+        <div class="message-meta"><strong>{{ message.get('userId', 'guest') }}</strong><span>{{ message.get('createdAt', '') }}</span></div>
+        <p>{{ message.get('content', '') }}</p>
+      </div>
+    {% else %}
+      <p class="muted" data-messages-empty>Повідомлень поки немає — будьте першим.</p>
+    {% endfor %}
+  </div>
+  <form class="message-form" data-message-form action="{{ url_for('api_create_message') }}" method="post">
+    <input type="hidden" name="productId" value="{{ product.get('id') }}">
+    <label>Ім'я або нік (необов'язково)
+      <input name="userId" maxlength="80" placeholder="guest">
+    </label>
+    <label>Повідомлення
+      <textarea name="content" required maxlength="1000" rows="3" placeholder="Запитайте про наявність, ціну або доставку…"></textarea>
+    </label>
+    <button class="btn btn-secondary" type="submit">Додати повідомлення</button>
+    <p class="form-status" data-status role="status"></p>
+  </form>
+</section>
+{% endblock %}

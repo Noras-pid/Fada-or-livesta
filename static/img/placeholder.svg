@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Fada &amp; Livesta">
+  <rect width="800" height="600" fill="#efe8dc"/>
+  <circle cx="400" cy="250" r="74" fill="#6f4f32"/>
+  <text x="400" y="264" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#fff8ee">F&amp;L</text>
+  <text x="400" y="372" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="600" fill="#533a24">Fada &amp; Livesta</text>
+</svg>
