@@ -1,23 +1,23 @@
 [
   {
-    "id": "1738677365697",
-    "productId": "1738674814040",
-    "content": "s",
-    "userId": "Noras",
-    "createdAt": "2025-02-04T13:56:05.697Z"
+    "id": "demo-message-1",
+    "productId": "1738952118700",
+    "content": "Чи є цей товар у наявності?",
+    "userId": "demo-guest",
+    "createdAt": "2026-12-18T09:20:00+00:00"
   },
   {
-    "id": "1738677466225",
-    "productId": "1738674814040",
-    "content": "asd",
-    "userId": "s",
-    "createdAt": "2025-02-04T13:57:46.225Z"
+    "id": "demo-message-2",
+    "productId": "1738952118700",
+    "content": "Так, товар у наявності. Доставка обговорюється з продавцем.",
+    "userId": "shop-owner",
+    "createdAt": "2026-12-18T09:25:00+00:00"
   },
   {
-    "id": "1738775329478",
-    "productId": "1738677576827",
-    "content": "Це клас",
-    "userId": "Noras",
-    "createdAt": "2025-02-05T17:08:49.478Z"
+    "id": "demo-message-3",
+    "productId": "1738954202038",
+    "content": "Скільки коштує доставка?",
+    "userId": "demo-guest",
+    "createdAt": "2026-12-18T09:45:00+00:00"
   }
 ]

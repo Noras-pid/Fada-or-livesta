@@ -1,69 +1,32 @@
 [
   {
-    "id": "1738672884749",
-    "name": "Гречанюк Арсенії",
-    "phone": "+380676051623",
-    "productId": "1738672859359",
-    "status": "responded",
-    "response": ""
-  },
-  {
-    "id": "1738676785386",
-    "name": "s",
-    "phone": "s",
-    "productId": "1738674814040",
-    "status": "responded",
-    "response": "Дякуэмо за замовлення. Скоро с вами свяжуться."
-  },
-  {
-    "id": "1738677595386",
-    "name": "і",
-    "phone": "і",
-    "productId": "1738677576827",
-    "status": "responded",
-    "response": "і"
-  },
-  {
-    "id": "1738757419975",
-    "name": "і",
-    "phone": "і",
-    "productId": "1738677576827",
-    "productName": "Фада анти фіг",
-    "status": "responded",
-    "response": "і"
-  },
-  {
-    "id": "1738769854027",
-    "name": "Ы",
-    "phone": "Ы",
-    "productId": "1738677576827",
-    "productName": "Фада анти фіг",
-    "status": "responded",
-    "response": "Апр"
-  },
-  {
-    "id": "1738769856743",
-    "name": "Ы",
-    "phone": "Ы",
-    "productId": "1738677576827",
-    "productName": "Фада анти фіг",
-    "status": "responded",
-    "response": "Ы"
-  },
-  {
-    "id": "1738953288087",
-    "name": "Іі",
-    "phone": "іі",
+    "id": "demo-order-1",
+    "name": "Demo Customer",
+    "phone": "+380000000001",
     "productId": "1738952118700",
     "productName": "Охолоджуюча маска для обличчя",
-    "status": "new"
+    "status": "new",
+    "response": "",
+    "createdAt": "2026-12-18T09:15:00+00:00"
   },
   {
-    "id": "1769536987801",
-    "name": "sad",
-    "phone": "asd",
+    "id": "demo-order-2",
+    "name": "Demo Customer 2",
+    "phone": "+380000000002",
     "productId": "1738954202038",
     "productName": "Фада Антижир 1л.",
-    "status": "new"
+    "status": "responded",
+    "response": "Демо-відповідь: замовлення підтверджено, деталі доставки узгоджено.",
+    "createdAt": "2026-12-18T09:40:00+00:00"
+  },
+  {
+    "id": "demo-order-3",
+    "name": "Demo Customer 3",
+    "phone": "+380000000003",
+    "productId": "1738955498436",
+    "productName": "Фада Антинакип",
+    "status": "completed",
+    "response": "Демо: замовлення видано клієнту.",
+    "createdAt": "2026-12-18T10:05:00+00:00"
   }
 ]
